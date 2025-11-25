@@ -1,0 +1,213 @@
+<!doctype html> # <!--Menandakan dokumen memakai HTML5.--> 
+<html lang="id">  <!--Bahasa halaman adalah Bahasa Indonesia.-->
+<head>            <!--Berisi informasi tentang halaman.-->
+<meta charset="utf-8" /> <!--supaya teks tampil (UTF-8).-->
+<meta name="viewport" content="width=device-width,initial-scale=1" /> <!--Membuat halaman responsif di HP/desktop.-->
+<title>Oleh-Oleh Khas Ambon</title> <!--Judul yang muncul di tab browser-->
+<style>    
+
+  :root{
+    --bg:#FFF8F0;--card:#fff;--accent:#8B5A2B;--accent-2:#C68642;--muted:#6b6b6b;--shadow:rgba(0,0,0,0.08);--radius:12px;
+    font-family: "Segoe UI", Roboto, "Noto Sans", Arial;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,var(--bg),#FFFDF9 60%);color:#2b2b2b}
+  .wrap{max-width:1100px;margin:20px auto;padding:16px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+  nav{display:flex;gap:8px;align-items:center}
+  nav button{background:transparent;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--accent);font-weight:600}
+  nav button.active{background:rgba(139,90,43,0.12)}
+  .hero{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+  .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 24px var(--shadow)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:820px){ .hero{grid-template-columns:1fr 360px} .grid{grid-template-columns:repeat(4,1fr)} }
+  .product-img{width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+  .price{font-weight:700;color:var(--accent)}
+  .btn{display:inline-block;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;background:var(--accent);color:white}
+  .small{font-size:13px;color:var(--muted)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;padding:18px}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;padding:18px;border-radius:12px;max-width:520px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,0.2)}
+  footer{margin-top:18px;padding:16px;border-radius:12px;background:linear-gradient(90deg,#FFF9F4,#FFFDF9);box-shadow:0 6px 18px var(--shadow)}
+  input,textarea,select{padding:10px;border-radius:8px;border:1px solid #eee;font-size:14px;width:100%}
+  label{font-size:13px;margin-bottom:6px;color:var(--muted);display:block}
+</style>
+</head>
+<body>
+  <div class="wrap"> 
+    <header>
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <h1 style="margin:0">Oleh-Oleh Khas Ambon</h1>
+          <div class="small">Khas Ambon — cita rasa tradisional</div>
+        </div>
+      </div>
+      <nav>
+        <button id="nav-home" class="active">Home</button>
+        <button id="nav-products">Produk</button>
+        <button id="nav-about">Tentang Kami</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- HOME -->
+      <section id="home">
+        <div class="hero">
+          <div class="card">
+            <h2 style="margin:0">Selamat datang di Oleh-Oleh Khas Ambon</h2>
+            <p class="small">Temukan aneka camilan khas Ambon yang dibuat dengan resep tradisional dan bahan pilihan. Nikmati rasa autentik dari Bagea, Sarut, Sagu Tumbu, Roti Kenari, dan banyak produk terbaik lainnya.</p>
+            <div style="margin-top:10px"><button class="btn" onclick="showProducts()">Lihat Produk</button></div>
+          </div>
+
+          <aside class="card">
+            <h4 style="margin:0 0 8px 0">Info Singkat</h4>
+            <div class="small">Kami menyediakan oleh-oleh tradisional Ambon yang dikemas rapi. Klik "Produk" untuk lihat koleksi lengkap dan pesan melalui link Shopee.</div>
+          </aside>
+        </div>
+
+        <h3>Produk Unggulan</h3>
+        <div id="product-grid" class="grid"></div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="products" style="display:none">
+        <h2>Semua Produk</h2>
+        <div id="all-products" class="grid"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" style="display:none">
+        <h2>Tentang Kami</h2>
+        <div class="card">
+          <p>Oleh-Oleh Khas Ambon hadir sebagai platform yang menyediakan beragam produk unggulan dari Ambon, mulai dari makanan tradisional hingga jajanan khas. Kami bekerja sama dengan UMKM lokal untuk menghadirkan produk berkualitas yang autentik, praktis, dan terpercaya. Tujuan kami adalah memudahkan Anda menikmati cita rasa khas Ambon di mana pun berada.</p>
+          <p class="small">Kontak: +6282397227545</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><strong>Oleh-Oleh Ambon</strong><div class="small">Rasa & tradisi Maluku</div></div>
+        <div class="small">© <span id="yr"></span></div>
+      </div>
+    </footer>
+  </div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* ================= DATA PRODUK ================= */
+const PRODUCTS = [
+  { id:'p1', name:'Bagea', price:40000, desc:'Kue tradisional Ambon yang renyah dengan aroma rempah khas dan cocok dinikmati bersama teh hangat.', img:'https://down-id.img.susercontent.com/file/id-11134207-7rasb-m55ax5yaekuufb@resize_w450_nl.webp', shopee:'https://shopee.co.id/Bagea-Kenari-Bawang-Kelapa-Ambon...' },
+  { id:'p2', name:'Sarut', price:45000, desc:'Camilan berbahan sagu yang gurih dan ringan, dibuat dengan teknik panggang khas masyarakat Maluku.', img:'https://down-id.img.susercontent.com/file/fb145cdef1a8d3a308017e41666f30c0@resize_w450_nl.webp', shopee:'https://shopee.co.id/Kue-Serut-Khas-Ambon...' },
+  { id:'p3', name:'Roti Kenari', price:60000, desc:'Roti lembut berisi potongan kenari asli Ambon yang memberikan rasa manis gurih dalam setiap gigitan.', img:'https://down-id.img.susercontent.com/file/id-11134207-7qul0-ljc4nvzg3zh345@resize_w450_nl.webp', shopee:'https://shopee.co.id/Roti-Kenari-Gracia...' },
+  { id:'p4', name:'Sagu Tumbu', price:47000, desc:'Olahan sagu berbentuk bulat dengan tekstur padat dan rasa manis ringan khas kudapan Ambon.', img:'https://down-id.img.susercontent.com/file/id-11134207-7ra0p-md4pmfs5pyxja3@resize_w450_nl.webp', shopee:'https://shopee.co.id/Sagu-Tumbuk-Khas-Ambon...' },
+  { id:'p5', name:'Kacang Kenari', price:27000, desc:'Kacang kenari pilihan dengan rasa gurih alami, cocok untuk camilan atau campuran berbagai hidangan.', img:'https://down-id.img.susercontent.com/file/id-11134207-7rbk1-majnhi8xcam074@resize_w450_nl.webp', shopee:'https://shopee.co.id/Kacang-Kenari-Ambon...' },
+  { id:'p6', name:'Sagu Lempeng', price:37000, desc:'Lembaran sagu yang dipanggang hingga renyah, memiliki rasa sederhana namun sangat khas Maluku.', img:'https://down-id.img.susercontent.com/file/id-11134207-81ztl-meog2n4o3dojdb@resize_w450_nl.webp', shopee:'https://shopee.co.id/Sagu-lempeng...' },
+  { id:'p7', name:'Cakar - Cakar', price:22000, desc:'Cakar-cakar Ambon, camilan renyah manis gurih berbentuk unik, cocok untuk teman kopi dan oleh-oleh.', img:'https://down-id.img.susercontent.com/file/25dffa11ce0ecb6ac7de274dbaa70313@resize_w450_nl.webp', shopee:'https://shopee.co.id/Makanan-khas-Ambon-(-CAKAR-CAKAR-)-i.402468582.12011453457' },
+  { id:'p8', name:'Manisan Pala', price:30000, desc:'Olahan buah pala Ambon yang dimasak dengan gula hingga manis dan wangi, cocok untuk oleh-oleh.', img:'https://th.bing.com/th/id/OIP.EtU4hnf3qEvZDOUU_F_p2wHaHa?w=196&h=196&c=7&r=0&o=7&pid=1.7&rm=3', shopee:'https://shopee.co.id/Manisan-Pala...' },
+  { id:'p9', name:'Sale Pisang', price:39000, desc:'Pisang Sale, manis legit dengan aroma asap tradisional menghadirkan cita rasa yang memikat.', img:'https://down-id.img.susercontent.com/file/e99daaa739f6425d6378912b7f8ed034@resize_w450_nl.webp', shopee:'https://shopee.co.id/Sale-Pisang-Basah-Ambon-500-gr-i.438313682.8855147558'}
+];
+
+/* ================= NAVIGATION : kode ini membuat navigasi website bisa berpindah halaman tanpa reload. ================= */
+const sections = {
+  home: document.getElementById('home'),
+  products: document.getElementById('products'),
+  about: document.getElementById('about')
+};
+
+function setActive(nav){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nav-'+nav).classList.add('active');
+
+  Object.keys(sections).forEach(k=>{
+    sections[k].style.display = (k === nav ? 'block' : 'none');
+  });
+}
+
+document.getElementById('nav-home').onclick = ()=> setActive('home');
+document.getElementById('nav-products').onclick = ()=>{ setActive('products'); renderAllProducts(); };
+document.getElementById('nav-about').onclick = ()=> setActive('about');
+
+/* ================= RENDER PRODUK : Kode ini digunakan untuk menampilkan produk secara otomatis ke halaman web. bagian ini menyiapkan wadah kosong untuk menampilkan daftar produk. ================= */
+function formatRupiah(n){ 
+  return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); 
+}
+
+function renderGrid(target, list){
+  const el = document.getElementById(target);
+  el.innerHTML = '';
+
+  list.forEach(p=>{
+    const img = p.img || 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+        <rect width="100%" height="100%" fill="#f6f0ea" />
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#8B5A2B" font-size="20">
+          ${p.name}
+        </text>
+      </svg>
+    `);
+
+/*  Kode ini memastikan setiap produk punya gambar,
+   formatRupiah() mengubah angka menjadi format uang Rp dengan titik pemisah ribuan.
+    renderGrid() membuat kartu produk (gambar, nama, deskripsi, harga, dan tombol Shopee) lalu memasukkannya ke dalam grid.
+    Jika produk tidak punya gambar, otomatis dibuatkan gambar SVG sederhana berisi nama produk.
+    renderAllProducts() dan renderFeatured() menampilkan semua produk atau hanya beberapa produk.
+    openShopee() membuka link Shopee, atau memberi peringatan jika link kosong. */
+    el.innerHTML += `
+      <div class="card">
+        <img src="${img}" class="product-img" onclick="openImage(this.src)" style="cursor:zoom-in" alt="${p.name}">
+        <strong>${p.name}</strong><br>
+        <span class="small">${p.desc}</span><br>
+        <div class="price">${formatRupiah(p.price)}</div>  
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn" onclick="openShopee('${p.shopee}')">Beli via Shopee</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function renderAllProducts(){ renderGrid('all-products', PRODUCTS); }
+function renderFeatured(){ renderGrid('product-grid', PRODUCTS.slice(0,4)); }
+
+function openShopee(url){
+  if(!url || url.trim()===''){ 
+    alert('Link Shopee belum diisi untuk produk ini.'); 
+    return; 
+  }
+  window.open(url,'_blank');
+}
+
+/* 
+document.getElementById('yr').innerText = new Date().getFullYear();
+→ Mengisi elemen dengan id yr menggunakan tahun sekarang 
+renderFeatured();
+→ Menampilkan produk unggulan di bagian depan halaman.
+renderAllProducts();
+→ Menampilkan semua produk di halaman produk.
+showProducts()
+→ Fungsi untuk membuka halaman produk  ketika klik produk.*/ 
+
+document.getElementById('yr').innerText = new Date().getFullYear();
+renderFeatured();
+renderAllProducts();
+function showProducts(){ setActive('products'); }
+
+/* ================= IMAGE MODAL : kode ini membuat gambar bisa dibuka besar lalu ditutup dengan sekali klik.================= */
+function openImage(src){
+  const m = document.getElementById('img-modal');
+  document.getElementById('img-modal-src').src = src;
+  m.style.display = 'flex';
+  m.onclick = ()=> m.style.display = 'none';
+}
+</script>
+<div id="img-modal" class="modal" style="display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);">
+  <img id="img-modal-src" src="" style="max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 0 20px rgba(0,0,0,0.4)">
+</div>
+
+</body>
+</html>
